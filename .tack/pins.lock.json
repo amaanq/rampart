@@ -1,18 +1,22 @@
 {
+  "$declared": {
+    "fenix": "github:nix-community/fenix",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable"
+  },
   "fenix": {
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "6e19c92183ad63186319f51ff3fde8d860cc7020",
-    "narHash": "sha256-2CIv62U8btqvKdOxdVdg/YcEo3xmaZ4YZYkMz7h4aWE=",
-    "lastModified": 1790770476
+    "rev": "5a908d7732ad97bd120dd3df34580fab5bbeb6ff",
+    "narHash": "sha256-mZNudswBDyC3jiJtarQo+DPcbZVSCmU8fURez9RtJTI=",
+    "lastModified": 1794930299
   },
   "nixpkgs": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "b4fd65b198c599cbe814fcb9f42d25d021595ec9",
-    "narHash": "sha256-ilerN1WLSvF+HMjziC/Wv99J5y02maDH+6hZPwsORKg=",
-    "lastModified": 1790689126
+    "rev": "1a08097fc1ed85575db39763b2c4a5d8970a37ba",
+    "narHash": "sha256-c6ZxSsG1c2luSrbESFfp9Jq2pSVhGst2to4aIzt2Nes=",
+    "lastModified": 1794750194
   }
 }
