@@ -5,6 +5,7 @@
   pkg-config,
   patchelf,
   openssl,
+  aws-lc,
   buildPackages,
 }:
 let
@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage {
     RUSTFLAGS = "-Clinker=${clang}/bin/${clang.targetPrefix}clang -Clink-arg=--ld-path=wild";
   };
   buildInputs = [
+    aws-lc
     openssl.dev
     openssl.out
   ];
@@ -44,7 +46,7 @@ rustPlatform.buildRustPackage {
   '';
 
   postFixup = ''
-    patchelf --add-rpath ${lib.makeLibraryPath [ openssl.out ]} $out/bin/rampart
+    patchelf --add-rpath ${lib.makeLibraryPath [ aws-lc openssl.out ]} $out/bin/rampart
   '';
 
   meta = {
