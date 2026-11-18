@@ -85,7 +85,7 @@ pub(super) async fn upsert_route(
    let create = json!({
        "@type": "Relay",
        "name": ROUTE_NAME,
-       "address": address,
+       "host": address,
        "port": port,
        "protocol": "lmtp",
        "implicitTls": false,
@@ -105,7 +105,7 @@ pub(super) async fn upsert_route(
              the route in stalwart and re-run bootstrap to recreate as Relay."
          );
       }
-      let same = cur.get("address").and_then(|value| value.as_str()) == Some(address)
+      let same = cur.get("host").and_then(|value| value.as_str()) == Some(address)
          && cur.get("port").and_then(Value::as_u64) == Some(u64::from(port))
          && cur.get("protocol").and_then(|value| value.as_str()) == Some("lmtp")
          && cur.get("implicitTls").and_then(Value::as_bool) == Some(false)
@@ -115,7 +115,7 @@ pub(super) async fn upsert_route(
          return Ok(());
       }
       let patch = json!({
-          "address": address,
+          "host": address,
           "port": port,
           "protocol": "lmtp",
           "implicitTls": false,
@@ -458,7 +458,7 @@ pub(super) async fn ensure_domain_id(
    }
    let item = json!({
        "name": name,
-       "isEnabled": true,
+       "enable": true,
    });
    if dry_run {
       println!("DRY RUN: Domain/set create: {item:#}");
@@ -515,7 +515,8 @@ pub(super) async fn upsert_store_lookup(
               "database": pg.database,
               "authUsername": "stalwart-mail",
               "authSecret": { "@type": "None" },
-              "timeout": 5000_u64,
+              "connectTimeout": 5000_u64,
+              "responseTimeout": 5000_u64,
               "poolMaxConnections": 4_u32,
           }
       });
@@ -536,7 +537,8 @@ pub(super) async fn upsert_store_lookup(
            "database": pg.database,
            "authUsername": "stalwart-mail",
            "authSecret": { "@type": "None" },
-           "timeout": 5000_u64,
+           "connectTimeout": 5000_u64,
+           "responseTimeout": 5000_u64,
            "poolMaxConnections": 4_u32,
        }
    });

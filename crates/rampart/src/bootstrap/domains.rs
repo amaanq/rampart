@@ -120,7 +120,7 @@ pub async fn upsert_managed_alias_domain(
 /// and heal-patch body. Mirror in `is_canonical_managed`.
 fn canonical_managed_patch() -> Value {
    json!({
-       "isEnabled": true,
+       "enable": true,
        "description": RAMPART_DOMAIN_MARKER,
        "dkimManagement": canonical_dkim_management(),
        "certificateManagement": { "@type": "Manual" },
@@ -145,7 +145,7 @@ fn canonical_dkim_management() -> Value {
 }
 
 fn is_canonical_managed(body: &Value) -> bool {
-   body.get("isEnabled").and_then(Value::as_bool) == Some(true)
+   body.get("enable").and_then(Value::as_bool) == Some(true)
       && body.get("description").and_then(|value| value.as_str()) == Some(RAMPART_DOMAIN_MARKER)
       && body.get("allowRelaying").and_then(Value::as_bool) == Some(false)
       && body
@@ -223,7 +223,7 @@ pub async fn reconcile_alias_domains(
       // disabled Domain instead of an enabled-but-keyless one that
       // would silently break outbound signing for queued mail.
       client
-         .set_update("Domain", &id, json!({ "isEnabled": false }))
+         .set_update("Domain", &id, json!({ "enable": false }))
          .await?;
       let dkim_ids = client.query_dkim_signatures_for(&id).await?;
       if !dkim_ids.is_empty() {
