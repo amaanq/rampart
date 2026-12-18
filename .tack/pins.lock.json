@@ -7,16 +7,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "5a908d7732ad97bd120dd3df34580fab5bbeb6ff",
-    "narHash": "sha256-mZNudswBDyC3jiJtarQo+DPcbZVSCmU8fURez9RtJTI=",
-    "lastModified": 1794930299
+    "rev": "921b377ea827e224bf2b590aabcd2c13fca0e744",
+    "narHash": "sha256-Fr6SIBi9wFWXQQyuuZhwBDgC2AM4iIvbANyMtkPq9/U=",
+    "lastModified": 1797511324,
+    "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "1a08097fc1ed85575db39763b2c4a5d8970a37ba",
-    "narHash": "sha256-c6ZxSsG1c2luSrbESFfp9Jq2pSVhGst2to4aIzt2Nes=",
-    "lastModified": 1794750194
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
+    "public": true
   }
 }
