@@ -61,6 +61,14 @@ enable `services.rampart` and set the package, public origin, alias domains, ngi
 host, SMTP password file, Stalwart admin password file, and VERP key file.
 The complete option definitions and defaults live in [`nix/module.nix`](nix/module.nix).
 
+Pre-built binaries (`x86_64-linux`, `aarch64-linux`) are cached on
+[ci.amaanq.com](https://ci.amaanq.com) and declared in `flake.nix` `nixConfig`.
+
+```ini
+extra-substituters = https://ci.amaanq.com/nix-cache
+extra-trusted-public-keys = ci.amaanq.com-1:nvZpUFAtJsa1V6q0l5SpCHzqDQSBan+ofJ5F6K+Zjv0=
+```
+
 The module doesn't install or fully configure Stalwart. The bootstrap command
 covers the registry objects Rampart owns, but the base Stalwart install and its
 TOML side are on you. See [Stalwart integration](#stalwart-integration) below
